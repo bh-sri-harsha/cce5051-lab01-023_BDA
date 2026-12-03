@@ -19,13 +19,40 @@ How to fill this in
 
 **Conflicted `team.md` (with diff3 markers):**
 
-```text
-TODO
+```
+cat team.md
+# Team
+
+<<<<<<< HEAD
+Lead: Ravi
+||||||| d2bb1c9
+Lead: TBD
+=======
+Lead: Asha
+>>>>>>> feature/lead
+Repo: cce5051
+
 ```
 
-**What base / ours / theirs represented here:** TODO
+**What base / ours / theirs represented here:**  
+BASE, OURS, and THEIRS represent the three versions of a file compared during a merge or rebase conflict. In the example we are working on:
 
-**What `git merge --abort` restored and why it was safe:** TODO
+BASE refers to the git stage :1:<file> which is the COMMON BRANCH - what the file looked like before either branch made changes
+OURS refers to the git stage :2:<file> which is the CURRENT BRANCH - the version you have checked out right now 
+THEIRS refers to the git stage :3:<file> which is the INCOMING branch — the version from the branch you are merging or cherry-picking in.
+
+
+**What `git merge --abort` restored and why it was safe:**
+
+1. What git merge --abort Restored
+
+• Working Directory Files: Removed all conflict markers (<<<<<<<, |||||||, =======, >>>>>>>) and reverted any partially merged files back to their pre-merge contents.
+• Staging Area (Index): Cleared any auto-merged files that Git had staged during the merge attempt, returning the index to match HEAD.
+• Repository State (MERGE_HEAD): Deleted the temporary .git/MERGE_HEAD and .git/MERGE_MSG files so Git is no longer in a "merging" state.
+
+2. Why It Was Safe
+
+• No History Was Rewritten: A conflicted merge pauses before creating a merge commit, so HEAD never moved and no commits were lost.
 
 ## Exercise 2 · Multi-file conflicts
 
