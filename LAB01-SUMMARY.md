@@ -58,9 +58,6 @@ THEIRS refers to the git stage :3:<file> which is the INCOMING branch — the ve
 
 **The `inventory.py` conflict as Git showed it:**
 
-```
-**The `inventory.py` conflict as Git showed it:**
-
 ```python
 <<<<<<< HEAD
 def total_value(items, discount_pct=0):
@@ -78,7 +75,7 @@ def total_value(items, tax_pct=0):
     return round(subtotal * (100 + tax_pct) / 100, 2)
 >>>>>>> feature/tax
 ```
-
+```
 python3 test_inventory.py
   File "/home/msis/cce5051-lab01-sandbox/ex02-multi-conflict/test_inventory.py", line 14
     ||||||| 4920ff2
