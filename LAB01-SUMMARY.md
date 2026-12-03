@@ -58,22 +58,60 @@ THEIRS refers to the git stage :3:<file> which is the INCOMING branch — the ve
 
 **The `inventory.py` conflict as Git showed it:**
 
-```text
-TODO
+```
+**The `inventory.py` conflict as Git showed it:**
+
+```python
+<<<<<<< HEAD
+def total_value(items, discount_pct=0):
+    """Return the total value of (price, qty) items after a percentage discount."""
+    subtotal = sum(line_total(p, q) for p, q in items)
+    return round(subtotal * (100 - discount_pct) / 100, 2)
+||||||| 4920ff2
+def total_value(items):
+    """Return the total value of (price, qty) items."""
+    return sum(line_total(p, q) for p, q in items)
+=======
+def total_value(items, tax_pct=0):
+    """Return the total value of (price, qty) items including sales tax."""
+    subtotal = sum(line_total(p, q) for p, q in items)
+    return round(subtotal * (100 + tax_pct) / 100, 2)
+>>>>>>> feature/tax
+```
+
+python3 test_inventory.py
+  File "/home/msis/cce5051-lab01-sandbox/ex02-multi-conflict/test_inventory.py", line 14
+    ||||||| 4920ff2
+               ^
+SyntaxError: invalid decimal literal
+
 ```
 
 **My final `total_value`:**
 
 ```python
-TODO
+def total_value(items, discount_pct=0, tax_pct=0):
+    """Return the total value of (price, qty) items after discount and sales tax."""
+    subtotal = sum(line_total(p, q) for p, q in items)
+    discounted = subtotal * (100 - discount_pct) / 100
+    return round(discounted * (100 + tax_pct) / 100, 2)
 ```
 
-**Why side-picking would have been wrong for `config.ini`:** TODO
+**Why side-picking would have been wrong for `config.ini`:** 
+
+Both branches modified different keys inside the same [store] block (main changed currency to INR, while feature/tax changed low_stock_threshold to 3). Side-picking (--ours or --theirs) operates at the whole-file level, so choosing --ours would have kept currency = INR but silently discarded the tax team's low_stock_threshold = 3 update (reverting it to 5), whereas choosing --theirs would have kept low_stock_threshold = 3 but overwritten currency = INR with EUR. Resolving the conflict manually was required to preserve both independent configuration changes.
 
 **`git lg` after the merge and `./scripts/check.sh ex02`:**
 
-```text
-TODO
+```
+~/cce5051-lab01-sandbox/ex02-multi-conflict$ git lg
+*   44e3b4e (HEAD -> main) Merge branch 'feature/tax'
+|\  
+| * a1b1c94 (feature/tax) Add sales tax support
+* | 7991d1f Add percentage discount support
+|/  
+* 4920ff2 Initial inventory module
+
 ```
 
 ## Exercise 3 · Rebase with repeated conflicts
