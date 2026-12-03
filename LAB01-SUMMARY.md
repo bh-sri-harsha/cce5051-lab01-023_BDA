@@ -7,11 +7,11 @@ How to fill this in
 - "What happened and why" must be in your own words: 2–5 sentences that explain, not describe.
 -->
 
-- **Name:** TODO
-- **ID:** TODO
-- **Repository:** TODO  <!-- e.g. https://github.com/<user>/cce5051-lab01-<id> -->
-- **Final commit:** TODO  <!-- `git log -1 --format=%H` of your last commit -->
-- **Git version:** TODO  <!-- `git --version` on the lab machine -->
+- **Name:** B Sri Harsha
+- **ID:** BDA_023
+- **Repository:** https://github.com/bh-sri-harsha/cce5051-lab01-023_BDA.git
+- **Final commit:** Name,rollno and git repo initialisation
+- **Git version:** 2.56
 
 ---
 
