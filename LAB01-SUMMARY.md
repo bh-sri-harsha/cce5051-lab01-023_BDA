@@ -166,22 +166,25 @@ git range-diff main ORIG_HEAD HEAD
 
     Change 2 : Add page count to footer (8800784 → 0773a2d) was updated to keep main's "reportgen v2" string while adding the pages parameter.
 
-
 ## Exercise 4 · Reset vs revert
 
 | Mode | What it did in this exercise |
-|---|---|
-| `--soft` | TODO |
-| `--mixed` | TODO |
-| `--hard` | TODO |
+| :--- | :--- |
+| `--soft` | Used (`git reset --soft HEAD~2`) to move `HEAD` back two commits while keeping the combined `config_loader.py` changes staged, allowing `part 1` and `part 2` to be squashed into a single commit (`a49e0cf Add config loader`). |
+| `--mixed` | Used (`git reset --mixed HEAD~1`) to drop the unpushed `Tmp: debug logging` commit (`3d6d533`) and unstage `debug_hooks.py`, leaving it as an untracked file in the working tree so it could be safely inspected and removed with `rm`. |
+| `--hard` | Not used in this exercise; it would have reset `HEAD`, the staging area, and the working directory together, immediately discarding file changes without a chance to inspect or re-commit them. |
 
-**Why the bug fix had to be a revert:** TODO
+**Why the bug fix had to be a revert:** Commit `a160696` (*Introduce shouting bug*) was already pushed to `origin/main` (shared history). Resetting past it would rewrite published history and require a force-push (`git push --force`), which disrupts collaborators. `git revert a160696` preserved existing history by creating a new commit (`6cf484a`) that undid the bug, allowing a normal `git push` without `--force`.
 
 **Final `git lg`:**
 
 ```text
-TODO
-```
+- 6cf484a (HEAD -> main, origin/main) Revert "Introduce shouting bug"
+- a49e0cf Add config loader
+- 39ac264 Add docs
+- a160696 Introduce shouting bug
+- 875544b Add farewell module
+- 3fa09cd Add greeting module
 
 ## Exercise 5 · Disaster recovery with reflog
 
