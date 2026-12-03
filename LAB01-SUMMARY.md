@@ -10,7 +10,7 @@ How to fill this in
 - **Name:** B Sri Harsha
 - **ID:** BDA_023
 - **Repository:** https://github.com/bh-sri-harsha/cce5051-lab01-023_BDA.git
-- **Final commit:** Name,rollno and git repo initialisation
+- **Final commit:** Exercise 6 - Part A - 0385ba98fd3336ea89b1d270fb9e13130f37c1ea
 - **Git version:** 2.56
 
 ---
