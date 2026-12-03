@@ -185,8 +185,9 @@ git range-diff main ORIG_HEAD HEAD
 - a160696 Introduce shouting bug
 - 875544b Add farewell module
 - 3fa09cd Add greeting module
+```
 
-## **Exercise 5 · Disaster recovery with reflog**
+## Exercise 5 · Disaster recovery with reflog
 
 **The reflog I used (lines I relied on marked with `<==`):**
 
