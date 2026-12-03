@@ -113,9 +113,18 @@ Both branches modified different keys inside the same [store] block (main change
 
 ## Exercise 3 · Rebase with repeated conflicts
 
-**Where the rebase stopped, and why commit B didn't:** TODO
+**Where the rebase stopped, and why commit B didn't:** 
 
-**What *ours* / *theirs* meant at stop 1:** TODO
+• Stop 1 (Commit A — 69aab5d, "Add period to header"): The rebase stopped here first because 69aab5d modified the report header line, which conflicted with main's commit 88135c2 ("Rename report title") that edited the exact same header line.
+
+• Why Commit B (b2cc98e, "Add row summary") didn't conflict: Commit B modifies the body/row summary section of report.py, which neither main (88135c2, fcda804) nor the earlier commit touched, so Git can apply it cleanly without conflict.
+
+**What *ours* / *theirs* meant at stop 1:** 
+
+During a rebase, Git first checks out the target base (main at fcda804) and then replays the feature branch's commits on top of it one by one—which reverses the usual merge labels:
+
+• OURS (HEAD / fcda804): Represents the upstream main branch (including 88135c2, "Rename report title"), because Git temporarily detached HEAD onto main before applying the patches.
+• THEIRS (69aab5d): Represents the commit from feature/report-polish ("Add period to header") currently being replayed onto main.
 
 **`git range-diff main ORIG_HEAD HEAD`:**
 
