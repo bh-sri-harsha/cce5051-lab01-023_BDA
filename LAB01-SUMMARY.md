@@ -186,23 +186,36 @@ git range-diff main ORIG_HEAD HEAD
 - 875544b Add farewell module
 - 3fa09cd Add greeting module
 
-## Exercise 5 · Disaster recovery with reflog
+## **Exercise 5 · Disaster recovery with reflog**
 
 **The reflog I used (lines I relied on marked with `<==`):**
 
 ```text
-TODO
+67e3d41 (HEAD -> main) HEAD@{0}: reset: moving to HEAD~3
+a0c2e25 HEAD@{1}: checkout: moving from experiment to main    <==
+253625e HEAD@{2}: commit: Experiment: benchmark notes         <==
+6c8876f HEAD@{3}: commit: Experiment: parallel export
+a0c2e25 HEAD@{4}: checkout: moving from main to experiment
+a0c2e25 HEAD@{5}: commit: Add export tests
+8a9e53a HEAD@{6}: commit: Add JSON export
+430033b HEAD@{7}: commit: Add CSV export
+67e3d41 (HEAD -> main) HEAD@{8}: commit (initial): Initial exporter skeleton
 ```
 
 **Recovery commands:**
 
 ```bash
-TODO
+git reset --hard a0c2e25
+git branch experiment 253625e
 ```
 
-**Why the deleted branch was still recoverable:** TODO
+**Why the deleted branch was still recoverable:** 
 
-**One loss the reflog cannot recover:** TODO
+git branch -D experiment only deleted the branch pointer, not the underlying commit objects stored in .git/objects. Because those unreachable commits stay in the local repository until Git's garbage collector (git gc) prunes them (after the reflog expiry window, typically 30 days), and git reflog still recorded the tip SHA (253625e), recreating the branch pointer at that SHA restored the entire branch.
+
+**One loss the reflog cannot recover:** 
+
+Uncommitted working-tree changes (or untracked files) discarded by git reset --hard or rm, because the reflog only tracks movements of HEAD and refs between existing commits—never edits that were never committed.
 
 ## Exercise 6 · Interactive rebase
 
