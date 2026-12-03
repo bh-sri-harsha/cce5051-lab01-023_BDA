@@ -223,18 +223,41 @@ Uncommitted working-tree changes (or untracked files) discarded by git reset --h
 **Part A: the todo list I used:**
 
 ```text
-TODO
+pick d5ca5ab # Add search index
+fixup 952f825 # fixup! Add search index
+fixup 83ed699 # wip
+fixup 79a79bb # fix typo in index
+drop 5885252 # WIP debug print
+pick 89cd116 # Add query parser
+drop f268358 # Remove debug print
+reword b7b02a2 # add tests
 ```
 
 **Before / after `git log --oneline main..` and the tree ids:**
 
 ```text
-TODO
+# Before
+b7b02a2 add tests
+f268358 Remove debug print
+89cd116 Add query parser
+5885252 WIP debug print
+79a79bb fix typo in index
+83ed699 wip
+952f825 fixup! Add search index
+d5ca5ab Add search index
+Tree ID (before): <paste output of `git rev-parse HEAD^{tree}` before rebase>
+
+# After
+<paste output of `git log --oneline main..` after rebase>
+Tree ID (after): <paste output of `git rev-parse HEAD^{tree}` after rebase>
 ```
 
-**Why equal tree ids matter:** TODO
+**Why equal tree ids matter:** 
 
-**Part B: reflog line and command used:** TODO
+A tree ID (HEAD^{tree}) is a cryptographic hash of the exact snapshot of all files and directories at that commit. Equal tree IDs before and after the interactive rebase prove that only the commit history was rewritten and the final working code is byte-for-byte identical.
+
+**Part B: reflog line and command used:** 
+
 
 **When I'd use `squash` instead of `fixup`:** TODO
 
