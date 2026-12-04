@@ -257,9 +257,17 @@ Tree ID (after): <paste output of `git rev-parse HEAD^{tree}` after rebase>
 A tree ID (HEAD^{tree}) is a cryptographic hash of the exact snapshot of all files and directories at that commit. Equal tree IDs before and after the interactive rebase prove that only the commit history was rewritten and the final working code is byte-for-byte identical.
 
 **Part B: reflog line and command used:** 
+```
+# Reflog line relied on
+5768679 feature/export@{1}: commit: Add XML exporter
 
+# Recovery command
+git reset --hard feature/export@{1}
+```
 
-**When I'd use `squash` instead of `fixup`:** TODO
+**When I'd use `squash` instead of `fixup`:** 
+
+Use squash when the commit being folded has useful context or details in its commit message that should be combined with the previous commit's message. Use fixup when the folded commit's message is throwaway noise (such as wip or fix typo) and should be discarded in favour of the earlier commit's message.
 
 ## Exercise 7 · `rebase --onto` & `--force-with-lease`
 
