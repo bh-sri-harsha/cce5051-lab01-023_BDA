@@ -273,17 +273,46 @@ Use squash when the commit being folded has useful context or details in its com
 
 **`git lg` before and after `--onto`:**
 
-```text
-TODO
+```
+git lg before:
+
+~/cce5051-lab01-sandbox/ex07-onto$ git lg
+* 804e1fa (HEAD -> main, origin/main) Add logging
+| * c91e6fb (origin/feature/payments, feature/payments) Add payment API
+| * aa122cc Add payment model
+| * d31cf8f (origin/feature/legacy-ui, feature/legacy-ui) Legacy UI: old layout
+| * 06d899b Legacy UI: old theme
+|/  
+* e7fbc38 Initial app
+
+git lg after `--onto`:
+
+~/cce5051-lab01-sandbox/ex07-onto$ git lg
+* 1b9a7b4 (HEAD -> feature/payments) Add payment API
+* fa657c9 Add payment model
+* 804e1fa (origin/main, main) Add logging
+| * c91e6fb (origin/feature/payments) Add payment API
+| * aa122cc Add payment model
+| * d31cf8f (origin/feature/legacy-ui, feature/legacy-ui) Legacy UI: old layout
+| * 06d899b Legacy UI: old theme
+|/  
+* e7fbc38 Initial app
+
 ```
 
 **The `--force-with-lease` rejection message:**
 
-```text
-TODO
+```
+git push --force-with-lease origin feature/payments 
+To /home/msis/cce5051-lab01-sandbox/ex07-origin.git
+ ! [rejected]        feature/payments -> feature/payments (stale info)
+error: failed to push some refs to '/home/msis/cce5051-lab01-sandbox/ex07-origin.git'
+
 ```
 
-**What `--force` would have destroyed:** TODO
+**What `--force` would have destroyed:** 
+
+It would have overwritten `origin/feature/payments` and silently wiped out the colleague's newly pushed commit (`062d915 Add payment validation`), because `--force` blindly replaces the remote branch tip with your local tip without checking if new commits arrived on the remote.
 
 ## Exercise 8 · Merge vs rebase strategies
 
