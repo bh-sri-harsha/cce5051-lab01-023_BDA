@@ -318,15 +318,27 @@ It would have overwritten `origin/feature/payments` and silently wiped out the c
 
 **Graph of try-noff / try-squash / try-ff:**
 
-```text
-TODO
+```
+- 6910b35 (try-squash) Add email and SMS notifications
+| * 9cf159c (try-ff) Add notification docs
+| * ecce35b Add SMS channel
+| * 19cc6a5 Add email channel
+|/  
+| * 113cd41 (try-noff) Merge branch 'feature/notifications' into try-noff
+|/| 
+| * 8569ff9 (feature/notifications) Add notification docs
+| * dbcd878 Add SMS channel
+| * 7ded327 Add email channel
+- | 0ee5385 (HEAD -> main) Update license holder
+|/  
+- 7ad2f30 Initial notifier
 ```
 
 | Strategy | History shape | Keeps individual commits? | Easy to revert a whole feature? |
 |---|---|---|---|
-| Merge commit (`--no-ff`) | TODO | TODO | TODO |
-| Rebase + fast-forward | TODO | TODO | TODO |
-| Squash | TODO | TODO | TODO |
+| Merge commit (`--no-ff`) | Non-linear (branched graph with a 2-parent merge commit) | Yes — preserves all feature commits (good for `git bisect`) | Yes — single command (`git revert -m 1 <merge-sha>`) |
+| Rebase + fast-forward | Strictly linear (no merge commits) | Yes — replays each commit onto `main` (precise `git bisect`) | No — requires reverting multiple commits |
+| Squash | Strictly linear (1 commit per feature) | No — collapses all feature commits into one (`git bisect` only points to the whole feature) | Yes — single command (`git revert <squash-sha>`) |
 
 ## Exercise 9 · Capstone: worktrees & parallel agents
 
