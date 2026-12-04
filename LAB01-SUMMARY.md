@@ -344,23 +344,45 @@ It would have overwritten `origin/feature/payments` and silently wiped out the c
 
 **`git worktree list` with all four worktrees, and the "already used by worktree" error:**
 
-```text
-TODO
+```
+$ git worktree list
+/home/msis/cce5051-lab01-sandbox/ex09-agents-hub af1164b [main]
+/home/msis/cce5051-lab01-sandbox/ex09-wt-auth    175db2c [agent/auth]
+/home/msis/cce5051-lab01-sandbox/ex09-wt-billing 6f3b3ff [agent/billing]
+/home/msis/cce5051-lab01-sandbox/ex09-wt-search  9059610 [agent/search]
+
+$ git switch agent/auth
+fatal: 'agent/auth' is already used by worktree at '/home/msis/cce5051-lab01-sandbox/ex09-wt-auth
 ```
 
-**Strategy I chose to integrate the agents' work, and why:** TODO
+**Strategy I chose to integrate the agents' work, and why:** 
 
-**Billing's wrong base: what goes wrong and how I fixed it:** TODO
+I chose rebase + fast-forward (git rebase / git rebase --onto / git rebase -i inside each agent's worktree, then git merge --ff-only on main). This kept main strictly linear, preserved clean atomic commits for precise git bisect, and let me clean up agent/search's messy history and fix agent/billing's base before landing each branch.
+
+**Billing's wrong base: what goes wrong and how I fixed it:** 
+
+agent/billing was branched off the old agent/auth tip (175db2c) instead of main. After agent/auth was rebased onto main, a plain merge or rebase of agent/billing would drag along the old agent/auth commits—duplicating them and re-triggering the config.py conflict. I fixed it by landing agent/auth first, then running git rebase --onto main 175db2c inside ex09-wt-billing to transplant only billing's commits onto the updated main.
 
 **Final `git lg` of main:**
 
-```text
-TODO
+```
+- b65c833 (HEAD -> main) Keep TIMEOUT_SECONDS=30 and SESSION_TTL_MINUTES=15 in config.py
+- fbc7f10 Document search changes in changelog
+- 7b0a541 Add search module.
+- 01de0b3 Document billing changes in changelog
+- 69950a2 Add billing selftest
+- e2051da Add invoice model
+- f7d92ac Document auth changes in changelog
+- 8cc927a Add auth module
+- a2415b8 Add session TTL setting
+- af1164b Raise default timeout to 30s
+- 039ca14 Initial agents-hub
+
 ```
 
 ## Evidence tasks
 
-- **E1 merge commit (hash):** TODO
+- **E1 merge commit (hash):** 
 - **E2 pull request URL and merge button used:** TODO
 
 **`./scripts/check.sh all` and `./scripts/check.sh evidence`:**
